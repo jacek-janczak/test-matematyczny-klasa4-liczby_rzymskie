@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Liczby Rzymskie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .level-selector {
+            background: rgba(255,255,255,0.2);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .level-selector h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        
+        .level-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn-level {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+        }
+        
+        .btn-level.easy {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+        
+        .btn-level.medium {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .btn-level.hard {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .btn-level:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        .level-info {
+            margin-top: 15px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .question-card {
+            background: #f8f9fa;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .question-number {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .input-group label {
+            font-weight: bold;
+            min-width: 150px;
+        }
+        
+        .input-group input {
+            flex: 1;
+            max-width: 200px;
+            padding: 12px;
+            font-size: 18px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn-container {
+            text-align: center;
+            padding: 20px;
+            border-top: 2px solid #eee;
+        }
+        
+        .btn-check {
+            padding: 15px 50px;
+            font-size: 20px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn-check:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102,126,234,0.4);
+        }
+        
+        .results-container {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .score {
+            text-align: center;
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+        
+        .result-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #ddd;
+        }
+        
+        .result-item.correct {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .result-item.incorrect {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        
+        .btn-restart {
+            margin: 10px;
+            padding: 12px 40px;
+            font-size: 18px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-restart:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .btn-change-level {
+            margin: 10px;
+            padding: 12px 40px;
+            font-size: 18px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-change-level:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 10px;
+            height: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s;
+        }
+        
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .info-box {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .info-box h3 {
+            margin-bottom: 10px;
+        }
+        
+        .roman-examples {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .roman-example {
+            background: rgba(255,255,255,0.3);
+            padding: 8px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .btn-level {
+                min-width: 100%;
+            }
+            
+            .question-text {
+                font-size: 18px;
+            }
+            
+            .roman-examples {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .input-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .input-group label {
+                min-width: auto;
+            }
+            
+            .input-group input {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ Test - Liczby Rzymskie</h1>
+            <p>Sprawdź swoją znajomość liczb rzymskich (1-3999)</p>
+            
+            <div id="levelSelector" class="level-selector">
+                <h2>Wybierz poziom trudności</h2>
+                <div class="level-buttons">
+                    <button class="btn-level easy" onclick="startTest('easy')">
+                        😊 ŁATWY<br>
+                        <span class="level-info">1-100</span>
+                    </button>
+                    <button class="btn-level medium" onclick="startTest('medium')">
+                        🤔 ŚREDNI<br>
+                        <span class="level-info">1-1000</span>
+                    </button>
+                    <button class="btn-level hard" onclick="startTest('hard')">
+                        🔥 TRUDNY<br>
+                        <span class="level-info">1-3999</span>
+                    </button>
+                </div>
+                
+                <div class="info-box">
+                    <h3>📚 Przypomnienie:</h3>
+                    <div class="roman-examples">
+                        <div class="roman-example"><strong>I</strong> = 1</div>
+                        <div class="roman-example"><strong>V</strong> = 5</div>
+                        <div class="roman-example"><strong>X</strong> = 10</div>
+                        <div class="roman-example"><strong>L</strong> = 50</div>
+                        <div class="roman-example"><strong>C</strong> = 100</div>
+                        <div class="roman-example"><strong>D</strong> = 500</div>
+                        <div class="roman-example"><strong>M</strong> = 1000</div>
+                    </div>
+                    <p style="margin-top: 10px;">
+                        <strong>Przykłady:</strong> IV=4, IX=9, XIV=14, XL=40, XC=90, CD=400, CM=900, MCMXC=1990
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="content" class="content hidden">
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <div id="progressText" class="progress-text">Pytanie 0 / 20</div>
+            <div id="questionsContainer"></div>
+        </div>
+        
+        <div id="btnContainer" class="btn-container hidden">
+            <button class="btn-check" onclick="checkAnswers()">Sprawdź odpowiedzi</button>
+        </div>
+        
+        <div id="results" class="content hidden"></div>
+    </div>
+
+    <script>
+        const STORAGE_KEY_RESULTS = 'test_rzymskie_results';
+        let currentTest = [];
+        let currentLevel = '';
+        let userAnswers = [];
+        
+        // Konwersja arabskie -> rzymskie
+        function toRoman(num) {
+            const romanNumerals = [
+                [1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'],
+                [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'],
+                [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']
+            ];
+            
+            let result = '';
+            for (let [value, numeral] of romanNumerals) {
+                while (num >= value) {
+                    result += numeral;
+                    num -= value;
+                }
+            }
+            return result;
+        }
+        
+        // Konwersja rzymskie -> arabskie
+        function toArabic(roman) {
+            const romanValues = {
+                'I': 1, 'V': 5, 'X': 10, 'L': 50,
+                'C': 100, 'D': 500, 'M': 1000
+            };
+            
+            let result = 0;
+            for (let i = 0; i < roman.length; i++) {
+                const current = romanValues[roman[i]];
+                const next = romanValues[roman[i + 1]];
+                
+                if (next && current < next) {
+                    result -= current;
+                } else {
+                    result += current;
+                }
+            }
+            return result;
+        }
+        
+        // Generuj pytania
+        function generateQuestions(level) {
+            const questions = [];
+            const ranges = {
+                'easy': { min: 1, max: 100 },
+                'medium': { min: 1, max: 1000 },
+                'hard': { min: 1, max: 3999 }
+            };
+            
+            const range = ranges[level];
+            const usedNumbers = new Set();
+            
+            // Generuj 10 pytań arabskie -> rzymskie
+            for (let i = 0; i < 10; i++) {
+                let num;
+                do {
+                    num = Math.floor(Math.random() * (range.max - range.min + 1)) + range.min;
+                } while (usedNumbers.has(num));
+                usedNumbers.add(num);
+                
+                questions.push({
+                    type: 'arab_to_roman',
+                    question: `Zamień liczbę arabską na rzymską: <strong>${num}</strong>`,
+                    arabic: num,
+                    correct_answer: toRoman(num),
+                    id: i
+                });
+            }
+            
+            // Generuj 10 pytań rzymskie -> arabskie
+            for (let i = 10; i < 20; i++) {
+                let num;
+                do {
+                    num = Math.floor(Math.random() * (range.max - range.min + 1)) + range.min;
+                } while (usedNumbers.has(num));
+                usedNumbers.add(num);
+                
+                const roman = toRoman(num);
+                questions.push({
+                    type: 'roman_to_arab',
+                    question: `Zamień liczbę rzymską na arabską: <strong>${roman}</strong>`,
+                    roman: roman,
+                    correct_answer: num.toString(),
+                    id: i
+                });
+            }
+            
+            // Przemieszaj pytania
+            return questions.sort(() => Math.random() - 0.5);
+        }
+        
+        // Start testu
+        function startTest(level) {
+            currentLevel = level;
+            currentTest = generateQuestions(level);
+            userAnswers = new Array(currentTest.length).fill('');
+            
+            document.getElementById('levelSelector').classList.add('hidden');
+            document.getElementById('content').classList.remove('hidden');
+            document.getElementById('btnContainer').classList.remove('hidden');
+            
+            displayQuestions();
+            updateProgress();
+        }
+        
+        // Wyświetl pytania
+        function displayQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = currentTest.map((q, index) => `
+                <div class="question-card" id="question-${index}">
+                    <div class="question-number">Pytanie ${index + 1} z 20</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="input-group">
+                        <label>Twoja odpowiedź:</label>
+                        <input 
+                            type="text" 
+                            id="answer-${index}" 
+                            onchange="saveAnswer(${index}, this.value)"
+                            onkeyup="saveAnswer(${index}, this.value)"
+                            placeholder="${q.type === 'arab_to_roman' ? 'np. XIV' : 'np. 14'}"
+                            ${q.type === 'arab_to_roman' ? 'style="text-transform: uppercase;"' : ''}
+                        />
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Zapisz odpowiedź
+        function saveAnswer(index, value) {
+            userAnswers[index] = value.trim().toUpperCase();
+            updateProgress();
+        }
+        
+        // Aktualizuj progress
+        function updateProgress() {
+            const answered = userAnswers.filter(a => a !== '').length;
+            const progress = (answered / currentTest.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Odpowiedziano: ${answered} / 20`;
+        }
+        
+        // Sprawdź odpowiedzi
+        function checkAnswers() {
+            if (userAnswers.some(a => a === '')) {
+                if (!confirm('Nie wszystkie odpowiedzi zostały uzupełnione. Czy chcesz kontynuować?')) {
+                    return;
+                }
+            }
+            
+            let correctCount = 0;
+            const results = currentTest.map((q, index) => {
+                const userAnswer = userAnswers[index];
+                const correctAnswer = q.correct_answer.toString().toUpperCase();
+                const isCorrect = userAnswer === correctAnswer;
+                
+                if (isCorrect) correctCount++;
+                
+                return {
+                    question: q.question,
+                    userAnswer: userAnswer || '(brak odpowiedzi)',
+                    correctAnswer: correctAnswer,
+                    isCorrect: isCorrect
+                };
+            });
+            
+            displayResults(results, correctCount);
+            saveTestResult(correctCount);
+        }
+        
+        // Wyświetl wyniki
+        function displayResults(results, correctCount) {
+            const percentage = Math.round((correctCount / currentTest.length) * 100);
+            
+            let emoji = '😢';
+            let message = 'Spróbuj jeszcze raz!';
+            if (percentage >= 90) { emoji = '🏆'; message = 'Fantastycznie!'; }
+            else if (percentage >= 70) { emoji = '😊'; message = 'Bardzo dobrze!'; }
+            else if (percentage >= 50) { emoji = '🙂'; message = 'Nieźle!'; }
+            
+            const resultsHTML = `
+                <div class="results-container">
+                    <h2 style="text-align: center;">${emoji} ${message}</h2>
+                    <div class="score">${correctCount} / ${currentTest.length}</div>
+                    <p style="text-align: center; font-size: 24px; color: #667eea;">
+                        Twój wynik: <strong>${percentage}%</strong>
+                    </p>
+                    
+                    <div style="margin-top: 30px;">
+                        ${results.map((r, i) => `
+                            <div class="result-item ${r.isCorrect ? 'correct' : 'incorrect'}">
+                                <div style="font-weight: bold; margin-bottom: 8px;">
+                                    ${i + 1}. ${r.question.replace(/<\/?strong>/g, '')}
+                                </div>
+                                <div>
+                                    Twoja odpowiedź: <strong style="color: ${r.isCorrect ? '#28a745' : '#dc3545'}">
+                                        ${r.userAnswer}
+                                    </strong>
+                                </div>
+                                ${!r.isCorrect ? `
+                                    <div>
+                                        Poprawna odpowiedź: <strong style="color: #28a745">
+                                            ${r.correctAnswer}
+                                        </strong>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn-restart" onclick="startTest(currentLevel)">
+                            🔄 Rozpocznij ponownie ten sam poziom
+                        </button>
+                        <button class="btn-change-level" onclick="location.reload()">
+                            📚 Zmień poziom trudności
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('content').classList.add('hidden');
+            document.getElementById('btnContainer').classList.add('hidden');
+            document.getElementById('results').innerHTML = resultsHTML;
+            document.getElementById('results').classList.remove('hidden');
+            
+            // Scroll na górę
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // Zapisz wynik
+        function saveTestResult(score) {
+            const result = {
+                date: new Date().toISOString(),
+                level: currentLevel,
+                score: score,
+                total: currentTest.length,
+                percentage: Math.round((score / currentTest.length) * 100)
+            };
+            
+            let results = JSON.parse(localStorage.getItem(STORAGE_KEY_RESULTS) || '[]');
+            results.unshift(result);
+            results = results.slice(0, 50); // Zachowaj ostatnie 50 wyników
+            
+            localStorage.setItem(STORAGE_KEY_RESULTS, JSON.stringify(results));
+        }
+    </script>
+</body>
+</html>
+
